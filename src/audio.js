@@ -11,10 +11,15 @@ function noise(ctx,dur=2){
 export class Sound{
  constructor(){
   this.started=false;this.muted=false;this.playing=false;this.drive=new Drivetrain()
+ }
+ preload(){
+  if(this.speechData)return
+  this.drive.preload()
   this.speechData=fetch('./audio/hua.mp3').then(r=>r.arrayBuffer()).catch(()=>null)
  }
  start(){
   if(this.started){if(this.ctx?.state==='suspended')this.ctx.resume().catch(()=>{});return}
+  this.preload()
   const Audio=window.AudioContext||window.webkitAudioContext
   if(!Audio)return
   try{

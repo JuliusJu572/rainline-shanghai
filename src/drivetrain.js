@@ -6,10 +6,11 @@ const atlas=[[0,1.046],[1.246,1.21],[2.656,1.126],[3.982,1.627],[5.809,3.194],[9
 const read=name=>fetch('./audio/'+name).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
 export class Drivetrain{
  constructor(){
-  this.buffers=['impacts.mp3','traction.wav','recoup.wav'].map(read)
   this.lastPickup=-1;this.lastHit=-2;this.lastMotor=0;this.rand=rng(91871)
  }
+ preload(){this.buffers??=['impacts.mp3','traction.wav','recoup.wav'].map(read)}
  init(parent){
+  this.preload()
   this.ctx=parent.ctx;this.out=parent.bus
   const setup=async (src,i)=>{
    try{

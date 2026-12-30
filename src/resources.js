@@ -2,15 +2,13 @@
 // stream independently once the driver is able to interact.
 const downloads=new Map()
 const decoder=new TextDecoder()
-const limits={surfaces:5e6,map:7e6,traffic:2e6}
+const limits={initial:1.6e6,surfaces:5e6,map:7e6,traffic:2e6}
 async function download(group){
  if(group==='map'&&typeof DecompressionStream==='undefined')return null
  const preload=window.rainStart?.[group]
- const abort=new AbortController()
- const stop=preload?.timer||setTimeout(()=>abort.abort(),22000)
  try{
-  const response=await (preload?.request||fetch('./start/'+group+'.bin',{signal:abort.signal}))
-  if(!response?.ok)return null
+  const response=preload?new Response(await preload):await fetch('./start/'+group+'.bin')
+  if(!response?.ok||!response.body)return null
   const raw=group==='map'?new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response
   const buf=await raw.arrayBuffer()
   if(buf.byteLength<8||buf.byteLength>limits[group])return null
@@ -25,7 +23,7 @@ async function download(group){
    offset+=size
   }
   return offset===buf.byteLength?items:null
- }catch{return null}finally{clearTimeout(stop)}
+ }catch{return null}
 }
 async function entry(group,name){
  if(!downloads.has(group))downloads.set(group,download(group))
@@ -42,16 +40,16 @@ export async function readJSON(name,group='map'){
 }
 export async function packedModel(loader,name){
  const path='models/'+name+'.glb'
- const bytes=await entry('traffic',path)
+ const bytes=name.includes('/')?await entry('traffic',path):await window.rainStart?.[name]
  if(bytes){
-  const copy=bytes.slice().buffer
+  const copy=bytes instanceof ArrayBuffer?bytes:bytes.slice().buffer
   try{return await loader.parseAsync(copy,'./models/')}catch{}
  }
  return loader.loadAsync('./'+path)
 }
-export async function packedTexture(loader,name){
+export async function packedTexture(loader,name,first=true){
  const path='mobile/'+name+'.webp'
- const bytes=await entry('surfaces',path)
+ const bytes=first?await entry('initial','initial/'+name+'.webp'):await entry('surfaces',path)
  if(bytes){
   const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}))
   try{return await loader.loadAsync(url)}catch{}finally{URL.revokeObjectURL(url)}
@@ -64,15 +62,36 @@ const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 export class DetailStream{
  constructor(materials){
   this.m=materials
-  this.cursor=0
+  this.cursor=0;this.minCursor=0
   this.images=new TLoader()
  }
  enable(active){
   this.active=active
-  if(active&&!this.work){
+  if(!active&&!this.smallWork&&this.minCursor<order.length){
+   this.smallWork=Promise.all([this.mobile(),this.mobile()]).finally(()=>{
+    this.smallWork=null;downloads.delete('surfaces')
+    if(!this.active&&this.minCursor<order.length)this.enable(false)
+   })
+  }
+  if(active&&!this.work&&this.cursor<order.length){
    this.work=Promise.all([this.worker(),this.worker(),this.worker()])
     .finally(()=>{this.work=null;if(this.active&&this.cursor<order.length)this.enable(true)})
   }
+ }
+ async mobile(){
+  while(!this.active&&this.minCursor<order.length){
+   const name=order[this.minCursor++],t=this.m.tex[name]
+   if(!t)continue
+   try{await this.replace(t,await packedTexture(this.images,name,false))}catch{}
+  }
+ }
+ async replace(t,img){
+  if(!img||img.width<=t.image.width&&img.height<=t.image.height)return
+  await nextPaint()
+  if(img.width<=t.image.width&&img.height<=t.image.height)return
+  // The object identity is shared with already compiled shaders.
+  t.dispose()
+  t.image=img;t.needsUpdate=true
  }
  async worker(){
   while(this.active&&this.cursor<order.length){
@@ -80,13 +99,9 @@ export class DetailStream{
    if(!t)continue
    try{
     const img=await this.images.loadAsync('./assets/'+name+'.webp')
-    if(img.width<=t.image.width&&img.height<=t.image.height)continue
-    await nextPaint()
-    // The object identity is shared with already compiled shaders.
-    t.dispose()
-    t.image=img;t.anisotropy=t.anisotropy>1?4:t.anisotropy
-    t.needsUpdate=true
-   }catch{/* Retain the compact map if the larger asset is unavailable. */}
+    await this.replace(t,img)
+    if(t.anisotropy>1)t.anisotropy=4
+   }catch{/* The initial map stays available even when offline. */}
   }
  }
 }

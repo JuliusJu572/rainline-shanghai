@@ -27,6 +27,7 @@ function pack(label,names,gzip=false){
  console.log('start/'+label+'.bin',names.length,'files',Math.ceil(out.length/1024),'KiB')
 }
 mkdirSync(dir+'/start',{recursive:true})
+pack('initial',files('initial','.webp'))
 pack('surfaces',files('mobile','.webp'))
 pack('traffic',[...files('models/traffic','.glb'),...files('models/city','.glb'),'models/cars.json'])
 pack('map',['road','terrain','building-index','buildings','landmarks','horizon'].map(k=>'data/'+k+'.json'),true)

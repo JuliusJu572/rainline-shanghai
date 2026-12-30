@@ -1,5 +1,6 @@
 import {View,cameras,coarse} from './view.js'
 import {UI} from './ui.js'
+import {readRun,runHash,copyRun,modeDefaults} from './share.js'
 import {Review} from './replay.js'
 import {Sights,sights} from './sights.js'
 import {HUD} from './hud.js'
@@ -24,6 +25,8 @@ class App{
  constructor(){
   this.state='loading';this.progress=.01;this.opt=loadPrefs();this.time=0
   if(!cars[this.opt.car]||!stages[this.opt.stage]||!modes[this.opt.mode])this.opt={...settings}
+  this.preset=readRun(location.hash)
+  if(this.preset)Object.assign(this.opt,this.preset)
   this.hud=new HUD()
   this.input=new Inputs(k=>this.act(k))
   this.audio=new Sound()
@@ -47,8 +50,9 @@ class App{
   const view=this.view=new View($('view'),$('weather'))
   await view.init(this.opt,n=>{
    this.progress+=n
-   textLoad(this.progress>.75?'正在布置南北高架':this.progress>.48?'正在装配车辆':'正在载入上海南北高架',this.progress)
+   textLoad(this.progress>.75?'正在布置南北高架':this.progress>.48?'正在装配车辆':'正在载入上海南北高架',max(this.progress,parseInt($('percent').textContent)*.01||0))
   })
+  this.audio.preload()
   this.road=view.road
   orbitDrag($('orbit'),view,()=>this.state==='home')
   orbitDrag($('view'),view,()=>this.state==='photo'||this.state==='replay')
@@ -62,7 +66,15 @@ class App{
   this.sights.fromURL()
   addEventListener('hashchange',()=>{
    if(this.state==='sights'&&this.sights.prev==='home')this.sights.exit()
-   if(this.state==='home')this.sights.fromURL()
+   if(this.state!=='home')return
+   if(location.hash.startsWith('#spot/')){this.sights.fromURL();return}
+   const next=readRun(location.hash)
+   if(next||this.preset){
+    this.preset=next
+    this.opt={...loadPrefs(),...next}
+    this.home()
+    this.view.choose(this.opt.car,this.opt.paint).catch(()=>this.ui.notice('请在车库重新选择车型'))
+   }
   })
   requestAnimationFrame(this.frame)
  }
@@ -149,11 +161,16 @@ class App{
  change(k,value,quiet=false){
   const o=this.opt
   if(k==='mode'&&value!==o.mode){
-   o.rivals=[0,3,0,0][value];o.police=value===0
-   o.limit=value===3;o.traffic=[1,0,0,1][value]
+   Object.assign(o,modeDefaults(value))
   }
   if(k==='car')o.paint=0
-  o[k]=value;store('prefs',o)
+  o[k]=value
+  if(this.preset){
+   if(k in this.preset){
+    this.preset=readRun(runHash(o))
+    try{history.replaceState(null,'',runHash(o))}catch{}
+   }else store('prefs',{...loadPrefs(),[k]:value})
+  }else store('prefs',o)
   if(this.game&&this.state!=='home')this.game.config[k]=value
   if(!quiet)this.audio.event('click')
   this.audio.adjust(o,this.state==='race')
@@ -168,6 +185,7 @@ class App{
   if(this.state==='replay'){this.review.act(k);return}
   if(this.state==='sights'){this.sights.act(k);return}
   if(k==='sights'){this.sights.enter();return}
+  if(k==='copyRun'&&this.state==='home'){copyRun(this);return}
   const ui=this.ui,v=this.view,input=this.input
   if(k==='confirm')k=ui.page?ui.page==='finish'?'restart':'back':this.state==='home'?'go':this.state==='pause'?'resume':this.state==='countdown'?'skip':''
   if(k==='escape')k=this.state==='photo'?'photoExit':ui.page?'back':this.state==='home'?'':'pause'
@@ -245,6 +263,7 @@ class App{
   }catch{this.ui.notice('当前窗口没有全屏权限')}
  }
  tick(dt,age){
+  if(this.input.pollPad(this.state,this.ui.page))return
   if(this.state==='replay'){this.review.tick(dt);return}
   if(this.state==='sights'){this.sights.tick(dt);return}
   const g=this.game,opt=g?.config||this.opt

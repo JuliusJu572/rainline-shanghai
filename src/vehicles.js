@@ -18,7 +18,7 @@ const cache=new Map()
 function model(src){
  let k='./models/'+src+'.glb'
  if(!cache.has(k)){
-  const load=src.includes('/')?packedModel(loader,src):loader.loadAsync(k)
+  const load=src.includes('/')||window.rainStart?.[src]?packedModel(loader,src):loader.loadAsync(k)
   cache.set(k,load.then(g=>g.scene).catch(e=>{cache.delete(k);throw e}))
  }
  return cache.get(k)

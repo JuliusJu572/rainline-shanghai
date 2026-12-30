@@ -115,6 +115,24 @@ export class Inputs{
    if(!this.valid&&this.waiting){this.disable();this.dispatch('motionUnavailable')}
   },2600)
  }
+ pollPad(state,page){
+  try{
+   const pad=this.pad=navigator.getGamepads?.().find(p=>p?.connected)
+   if(!pad){this.padButtons.length=0;return false}
+   const b=pad.buttons,pressed=n=>b[n]?.pressed&&!this.padButtons[n]
+   let action
+   if(state==='home'&&!page&&(pressed(0)||pressed(9)))action='go'
+   if((state==='race'||state==='countdown'||state==='pause'&&page==='pause')&&pressed(9))action='pause'
+   if(state==='race'){
+    if(pressed(3))action='camera'
+    if(pressed(8))action='reset'
+    if(pressed(2))action='horn'
+   }
+   for(let i=0;i<b.length;i++)this.padButtons[i]=b[i].pressed
+   if(action){this.dispatch(action);return true}
+  }catch{this.pad=null}
+  return false
+ }
  read(dt,sensitivity){
   const k=this.keys
   const left=k.has('KeyA')||k.has('ArrowLeft')||this.held('left')
@@ -131,18 +149,11 @@ export class Inputs{
    this.bank=approach(this.bank,target,14,dt)
    steer=this.bank
   }
-  if(navigator.getGamepads){
-   try{
-    let pad=navigator.getGamepads().find(v=>v?.connected)
-    if(pad){
-     const b=pad.buttons,axis=pad.axes[0]||0
-     if(abs(axis)>.1)steer=sign(axis)*clamp((abs(axis)-.1)*sensitivity/.9)
-     gas=max(gas,b[7]?.value||b[0]?.value||0)
-     brake=max(brake,b[6]?.value||b[1]?.value||0)
-     for(let i of [9,3,8])if(b[i]?.pressed&&!this.padButtons[i])this.dispatch(i===9?'pause':i===3?'camera':'reset')
-     this.padButtons=b.map(x=>x.pressed)
-    }
-   }catch{}
+  if(this.pad){
+   const b=this.pad.buttons,axis=this.pad.axes[0]||0
+   if(abs(axis)>.1)steer=sign(axis)*clamp((abs(axis)-.1)*sensitivity/.9)
+   gas=max(gas,b[7]?.value||b[0]?.value||0)
+   brake=max(brake,b[6]?.value||b[1]?.value||0)
   }
   if(k.has('ShiftLeft')||k.has('ShiftRight')){steer*=.42;gas*=.48}
   const look=this.pan||(+k.has('KeyE')- +k.has('KeyQ'))*1.13

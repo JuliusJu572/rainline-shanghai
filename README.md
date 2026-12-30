@@ -2,7 +2,7 @@
 
 在上海南北高架开一趟夜车，或从浦东沿世博弯驶上卢浦大桥。游戏在浏览器中运行，支持电脑键盘、手柄和手机触控。
 
-[直接试玩](https://juliusju572.github.io/rainline-shanghai/)　·　[桥上看黄浦江](https://juliusju572.github.io/rainline-shanghai/#spot/lupu?t=3&w=1)　·　[看世博中国馆](https://juliusju572.github.io/rainline-shanghai/#spot/china?t=2&w=0)　·　[看共和新路的列车](https://juliusju572.github.io/rainline-shanghai/#spot/metro?t=2&w=0)
+[直接试玩](https://juliusju572.github.io/rainline-shanghai/)　·　[用特斯拉跑世博弯，3 位对手并开启追捕](https://juliusju572.github.io/rainline-shanghai/#run/expo?car=tesla3&m=1&p=1)　·　[桥上看黄浦江](https://juliusju572.github.io/rainline-shanghai/#spot/lupu?t=3&w=1)　·　[看世博中国馆](https://juliusju572.github.io/rainline-shanghai/#spot/china?t=2&w=0)　·　[看共和新路的列车](https://juliusju572.github.io/rainline-shanghai/#spot/metro?t=2&w=0)
 
 ## 第一次上路
 
@@ -20,6 +20,8 @@
 | 其他 | B 鸣笛，M 声音，H 隐藏驾驶界面 | 菜单「设置」调整音量与震动强度 |
 
 手机建议在 HTTPS 页面横屏玩。握稳手机，点「体感」，在自然握姿下点「回正」。若浏览器不提供倾斜数据，会保留触摸按键。自动画质在触屏设备优先加载小尺寸纹理，设备发热或帧率低可选「流畅」。
+
+在「玩法」或「时段与天气」底部选择「复制挑战链接」，可分享同一车型、颜色、方向、天气、交通条件与玩法。声音和画质使用接收者设备上的设置。车库与个人成绩保存在本机浏览器。
 
 ## 玩法
 

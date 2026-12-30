@@ -14,21 +14,74 @@
 <meta property="og:description" content="从前滩到卢浦大桥，沿上海南北高架开一趟。电脑和手机都可直接驾驶。">
 <link rel="preload" as="image" media="(orientation:landscape)" href="./arrival.webp">
 <link rel="preload" as="image" media="(orientation:portrait)" href="./arrival-portrait.webp">
-<script>
-  // Begin the three cold-start requests while the renderer and styles load.
-  window.rainStart = Object.create(null)
-  for (const id of ['surfaces', 'traffic', 'map']) {
-    if (id === 'map' && !window.DecompressionStream) continue
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 22000)
-    const request = fetch('./start/' + id + '.bin', {signal: controller.signal}).catch(() => null)
-    window.rainStart[id] = {request, timer}
-  }
-</script>
+<link rel="modulepreload" href="./drive.js?v=1.2">
 <link rel="icon" href="./mark.svg">
-<link rel="preload" as="font" href="./fonts/BarlowCondensed-ExtraBoldItalic.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css?v=1.1">
-<script type="module" src="./drive.js?v=1.1"></script>
+<link rel="preload" as="font" href="./fonts/BarlowCondensed-ExtraBoldItalic.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css?v=1.2">
+<script>
+(() => {
+  // Fetch the first scene alongside the renderer. Only stall time counts
+  // toward a retry, so a slow connection never throws away an active download.
+  const boot = window.rainStart = Object.create(null)
+  const models = ['ferrari458', 'tesla3', 'x5', 'mini', 'peugeot2008']
+  let i = 0
+  try { i = JSON.parse(localStorage.getItem('rainline:prefs'))?.car ?? 0 } catch {}
+  const supplied = location.hash.startsWith('#run/') && new URLSearchParams(location.hash.split('?')[1]).get('car')
+  const car = models.includes(supplied) ? supplied : models[i] || models[0]
+  const counts = {}
+  const show = () => {
+    const field = document.getElementById('percent')
+    if (!field || field.firstElementChild || !window.rainStart) return
+    const parts = Object.values(counts)
+    const progress = Math.floor(61 * parts.reduce((a,n) => a+n,0) / parts.length)
+    if (parseInt(field.textContent) < progress) {
+      field.textContent = progress + '%'
+      document.querySelector('.loadTrack i').style.width = progress + '%'
+    }
+  }
+  async function read(id, path, estimate) {
+    counts[id] = 0
+    const ctl = new AbortController()
+    let timer
+    function watch() {
+      clearTimeout(timer)
+      timer = setTimeout(() => ctl.abort(), 38000)
+    }
+    watch()
+    try {
+      const r = await fetch(path, {signal:ctl.signal, priority:'high'})
+      if (!r.ok) return null
+      if (!r.body?.getReader) return await r.arrayBuffer()
+      const input = r.body.getReader()
+      let parts = [], size = 0
+      const total = Number(r.headers.get('Content-Length')) || estimate
+      for (;;) {
+        const {done,value} = await input.read()
+        if (done) break
+        watch()
+        if ((size += value.length) > 6000000) { ctl.abort(); return null }
+        parts.push(value)
+        counts[id] = Math.min(.98, size / total)
+        show()
+      }
+      const out = new Uint8Array(size)
+      let offset = 0
+      for (const part of parts) { out.set(part,offset); offset += part.length }
+      counts[id] = 1
+      show()
+      return out.buffer
+    } catch { return null }
+    finally { clearTimeout(timer) }
+  }
+  for (const id of ['initial','traffic','map']) {
+    if (id === 'map' && !window.DecompressionStream) continue
+    boot[id] = read(id, './start/'+id+'.bin', id === 'map' ? 726000 : 500000)
+  }
+  boot[car] = read(car, './models/'+car+'.glb', 640000)
+})()
+</script>
+<script type="module" src="./drive.js?v=1.2"></script>
+
 </head>
 <body>
 <main id="game">

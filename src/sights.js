@@ -2,6 +2,7 @@ import {Session} from './session.js'
 import {on,project,bridge,locate,length} from './road.js'
 import {abs,PI,sin,cos,clamp,round,min,max,mix,wrap,step} from './math.js'
 import {icon} from './icons.js'
+import {runHash} from './share.js'
 import {times,weatherList} from './cars.js'
 
 // station, lateral camera offset, height above deck, focus (landmark or road coordinates),
@@ -179,7 +180,7 @@ export class Sights{
   this.pane.hidden=true;v.cam.near=.095;v.sights=null;v.fleet.clear();Object.assign(v,this.keep)
   v.configure(a.game?.config||a.opt);a.input.reset();a.state=this.prev
   if(this.prev==='home'){
-   if(location.hash.startsWith('#spot/'))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+   if(location.hash===this.urlKey)try{history.replaceState(null,'',location.pathname+location.search+(a.preset?runHash(a.opt):''))}catch{}
    if(drive){this.session=null;return a.start(this.place.s,this.opts)}
    $('home').hidden=false;v.viaduct.move(v.showroom.p.s,true);v.city.move(v.showroom.p.s,true,v.quality===1,v.time)
    a.ui.home()
