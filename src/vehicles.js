@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {readJSON,packedModel} from './resources.js'
 import {Bodywork} from './bodywork.js'
 import {Fragments} from './debris.js'
 import {SpecularLights,TyreFx} from './roadfx.js'
@@ -16,10 +17,13 @@ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache=new Map()
 function model(src){
  let k='./models/'+src+'.glb'
- if(!cache.has(k))cache.set(k,loader.loadAsync(k).then(g=>g.scene))
+ if(!cache.has(k)){
+  const load=src.includes('/')?packedModel(loader,src):loader.loadAsync(k)
+  cache.set(k,load.then(g=>g.scene).catch(e=>{cache.delete(k);throw e}))
+ }
  return cache.get(k)
 }
-export const metaData=()=>fetch('./models/cars.json').then(r=>r.json()).then(data=>({...data,...cityMeta}))
+export const metaData=()=>readJSON('models/cars.json','traffic').then(data=>({...data,...cityMeta}))
 export function loadCar(index,small=false){return index>=5?Promise.resolve(commuter(index-5)):model(cars[index].id+(small?'-lod':''))}
 export function loadFleet(){return Promise.all(['traffic/','city/'].flatMap((prefix,k)=>cars.map((c,i)=>i>=5?commuter(i-5,k+1):model(prefix+c.id))))}
 const frustum=new T.Frustum(),proj=new T.Matrix4(),hull=new T.Sphere(new T.Vector3(),3.6)

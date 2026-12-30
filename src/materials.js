@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {packedTexture} from './resources.js'
 import {canvasTexture,glowTexture} from './geometry.js'
 import {times,weatherList} from './cars.js'
 import {max,min,clamp,mix,rng,PI,TAU,cos,sin} from './math.js'
@@ -283,10 +284,7 @@ function lamps(u){
 export async function textures(small=false){
  const loader=new T.TextureLoader(),out={}
  await Promise.all(['aggregate','aggregateN','chip','pits','distress','wall','mould','stain','apartment','office','curtain','lanehouse','highrise','grass','bark','canopy','weeds','shops','pavers','roof','slab','leather','trees','gold','noon','cloud','river','bund'].map(async name=>{
-  const t=await loader.loadAsync((small?'./mobile/':'./assets/')+name+'.webp').catch(e=>{
-   if(!small)throw e
-   return loader.loadAsync('./assets/'+name+'.webp')
-  })
+  const t=await packedTexture(loader,name)
   if(!['aggregateN','mould','pits','leather','gold','noon','cloud'].includes(name))t.colorSpace=T.SRGBColorSpace
   if(['aggregate','aggregateN','chip','pits','distress','wall','mould','stain','apartment','office','curtain','lanehouse','highrise','grass','bark','weeds','shops','pavers','roof','slab','leather'].includes(name)){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=small?2:4}
   if(['gold','noon','cloud'].includes(name))t.wrapS=T.RepeatWrapping

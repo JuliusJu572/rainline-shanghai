@@ -1,3 +1,4 @@
+import {readJSON} from './resources.js'
 import {PI,abs,mix,step,clamp,curve,cos,sin,atan2,hypot,min,max,round,floor,bend,exp} from './math.js'
 
 export const length=29059.467, bridge=9185.74, lane=3.5
@@ -254,6 +255,6 @@ export class Road{
  }
 }
 export async function getRoad(){
- const data=await (await fetch('./data/road.json')).json()
+ const data=await readJSON('road')
  return new Road(data)
 }

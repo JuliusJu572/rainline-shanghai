@@ -496,3 +496,24 @@ body:not([data-page]) #hud:not([hidden])~#toast{bottom:14%;padding:.58rem .91rem
  body.touch:not([data-page]) #hud:not([hidden])~#toast{top:32%;bottom:auto}
  .touch #hud #rank{top:calc(var(--hud-y) + 110px)}
 }
+
+#boot{background:linear-gradient(180deg,#06112247,transparent 22%,transparent 52%,#020916e6),url(./arrival.webp) center 56% / cover no-repeat,#08111b;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:calc(var(--head) * .48) var(--R) max(7.7vh,var(--B)) var(--L)}
+#boot .loadLogo{margin:0;gap:.61rem;text-shadow:0 2px 7px #0006;filter:drop-shadow(0 2px 8px #06112033)}
+#boot .loadLogo img{width:46px;height:auto}
+#boot .loader{width:clamp(315px,32vw,596px);max-width:100%}
+.welcome{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.welcome strong{font-size:clamp(1.33rem,2vw,2.48rem);letter-spacing:.045em;transform:skewX(-7deg)}
+.welcome span{font:700 1.1rem var(--display);letter-spacing:.06em}
+#boot .loadTrack i{min-width:1%}
+#boot .loadTrack{background:#ffffff38}
+#percent button{padding:.34rem .64rem;background:var(--accent);border-radius:6px;min-width:72px}
+@media (orientation:portrait){
+ #boot{background-image:linear-gradient(180deg,#0611225e,transparent 22%,transparent 58%,#020916f2),url(./arrival-portrait.webp);background-position:50% 50%}
+ #boot .loader{width:100%}
+ #boot .loadLogo{gap:7px}
+}
+@media (max-height:465px){
+ #boot .loadLogo img{width:36px}
+ .welcome{margin-bottom:7px}
+ .loadStatus{margin-top:.43rem}
+}

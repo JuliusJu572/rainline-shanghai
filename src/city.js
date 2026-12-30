@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {readJSON} from './resources.js'
 import {equipment} from './rooftops.js'
 import {Facades} from './facades.js'
 import {sideDecks,StreetTraffic} from './streets.js'
@@ -17,7 +18,7 @@ import {detailsLayer,groundLayer,cityLayer,avenueLayer} from './materials.js'
 import {Landmarks,wall,specialIds} from './architecture.js'
 
 export async function cityData(){
- const arr=await Promise.all(['buildings','building-index','terrain','landmarks','horizon'].map(k=>fetch('./data/'+k+'.json').then(r=>r.json())))
+ const arr=await Promise.all(['buildings','building-index','terrain','landmarks','horizon'].map(k=>readJSON(k)))
  return {buildings:arr[0],index:arr[1],terrain:arr[2],landmarks:arr[3],horizon:arr[4]}
 }
 const apartments=[0xddd8c8,0xe1e1de,0xb2b7ae,0xd5c3b3,0xd8ccc8,0xc9d4da,0xbebbbc,0xefe3d3]

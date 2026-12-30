@@ -11,6 +11,7 @@ import {cars,weatherList} from './cars.js'
 import {Rain} from './weather.js'
 import {Lens} from './lens.js'
 import {Cabin,cockpitLayer} from './cabin.js'
+import {releaseBootFiles,DetailStream} from './resources.js'
 import {PaintProbe} from './paint.js'
 
 const V=T.Vector3,v=new V(),w=new V(),up=new V(0,1,0),origin=new V(),target=new V(),direction=new V(),plane=new T.Plane(),clip=new T.Vector4(),q=new T.Vector4()
@@ -71,6 +72,7 @@ export class View{
   let [road,tex,data,meta,models,hero]=await Promise.all([
    loading(getRoad(),.11),loading(textures(this.compact),.17),loading(cityData(),.14),
    loading(metaData(),.06),loading(loadFleet(),.10),loading(loadCar(opt.car),.14)])
+  releaseBootFiles()
   this.meta=meta;this.road=road
   this.mat=new Materials(tex);this.mat.compact=this.compact
   this.lighting=new Lighting(this.scene,this.mat)
@@ -93,6 +95,8 @@ export class View{
   this.city.move(8851,true,this.quality===1,0)
   progress(.1)
   this.ready=true
+  this.details=new DetailStream(this.mat)
+  requestAnimationFrame(()=>this.details.enable(!this.compact))
  }
  async choose(idx,paint=0){
   let id=++this.carChange
@@ -109,6 +113,9 @@ export class View{
  }
  setQuality(index){
   this.index=index
+  this.compact=coarse()&&index<3||index===1
+  this.details?.enable(!this.compact)
+  if(this.mat)this.mat.compact=this.compact
   const actual=index||(coarse()?2:3)
   this.quality=actual;this.auto=1;this.cd=3.5
   this.r.shadowMap.enabled=profile[actual].shadows

@@ -8,10 +8,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="雨线，一款以上海南北高架为赛道的 3D 驾驶游戏。在浦星公路与蕰川公路之间穿行。">
 <title>雨线 RAINLINE · 上海南北高架</title>
+<meta property="og:title" content="雨线 RAINLINE · 上海南北高架">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://juliusju572.github.io/rainline-shanghai/shanghai.jpg">
+<meta property="og:description" content="从前滩到卢浦大桥，沿上海南北高架开一趟。电脑和手机都可直接驾驶。">
+<link rel="preload" as="image" media="(orientation:landscape)" href="./arrival.webp">
+<link rel="preload" as="image" media="(orientation:portrait)" href="./arrival-portrait.webp">
+<script>
+  // Begin the three cold-start requests while the renderer and styles load.
+  window.rainStart = Object.create(null)
+  for (const id of ['surfaces', 'traffic', 'map']) {
+    if (id === 'map' && !window.DecompressionStream) continue
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 22000)
+    const request = fetch('./start/' + id + '.bin', {signal: controller.signal}).catch(() => null)
+    window.rainStart[id] = {request, timer}
+  }
+</script>
 <link rel="icon" href="./mark.svg">
 <link rel="preload" as="font" href="./fonts/BarlowCondensed-ExtraBoldItalic.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./drive.js"></script>
+<link rel="stylesheet" href="./style.css?v=1.1">
+<script type="module" src="./drive.js?v=1.1"></script>
 </head>
 <body>
 <main id="game">
@@ -100,7 +117,8 @@
  </section>
  <div id="toast" role="status" hidden></div>
  <div id="boot">
-  <div class="loader"><div class="loadLogo"><img src="./mark.svg" width="52" height="52" alt=""><b>雨线</b><i>RAINLINE</i></div>
+  <div class="loadLogo"><img src="./mark.svg" width="52" height="52" alt=""><b>雨线</b><i>RAINLINE</i></div>
+  <div class="loader"><div class="welcome"><strong>上海南北高架</strong><span>29.06 KM</span></div>
    <div class="loadTrack"><i></i></div><div class="loadStatus"><span id="bootMsg">正在载入上海南北高架</span><span id="percent">0%</span></div></div>
  </div>
  <noscript>请开启浏览器的 JavaScript 后运行《雨线》。</noscript>
