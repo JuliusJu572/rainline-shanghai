@@ -1,0 +1,9 @@
+# 上海南北高架沿线数据
+
+道路、轨道、水体、绿地、建筑及地标位置 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，经 [Geofabrik 上海提取包](https://download.geofabrik.de/asia/china/shanghai.html) 取得。衍生地理数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
+
+部分建筑轮廓、用途与预测高度来自 Yecheng Zhang、Huimin Zhao、Ying Long（2025），[CMAB-The World's First National-Scale Multi-Attribute Building Dataset，Mendeley Data，V5](https://doi.org/10.17632/b4t2wxhn2y.5)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。使用了上海分区的 2020 年底数据，已进行坐标转换、局部配准、匹配、裁剪、去重、简化和部分估高。维护者和原始数据提供方未参与本游戏。
+
+可读取 [建筑](buildings.json)、[建筑索引](building-index.json)、[地标](landmarks.json) 与 [环境](terrain.json) 四个 JSON 文件。[处理说明](CITY.txt) 记录数据口径、地标参考来源与局限。
+
+本场景为游戏用途。楼高、造型、路面标高、交通流量和视野均含估算，不能作为导航、交通管理或测绘依据。

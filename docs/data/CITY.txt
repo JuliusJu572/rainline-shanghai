@@ -1,0 +1,81 @@
+# 上海南北高架沿线场景数据
+
+这套数据与同一项目的南北高架双向道路共用 WGS84 坐标基准。全长以相邻双向道路合成的基准线计约 29.059 km，沿线约 560 m 范围内收录 8,914 个建筑体，外围补入 192 个建筑体。另有 73 处地标参考位置，覆盖三林、前滩、世博、卢浦大桥两岸、人民广场、上海站、大宁、彭浦至共富新村沿线，以及远处的陆家嘴天际线。
+
+## 数据授权
+
+道路、建筑、轨道、水体、绿地和地标坐标 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。提取自 [Geofabrik 上海区](https://download.geofabrik.de/asia/china/shanghai.html)，PBF 头记录更新时刻为 2026 年 12 月 29 日 21:22:51 UTC。这里发布的衍生地理数据库按 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。[OSMF 游戏署名指南](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Computer_games_and_simulations) 说明了游戏内可放置署名的位置。
+
+补充建筑屋顶轮廓、用途与模型高度来自 Yecheng Zhang、Huimin Zhao、Ying Long（2025），[CMAB-The World's First National-Scale Multi-Attribute Building Dataset](https://data.mendeley.com/datasets/b4t2wxhn2y/5)，Mendeley Data，V5，[DOI 10.17632/b4t2wxhn2y.5](https://doi.org/10.17632/b4t2wxhn2y.5)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。上海子集来自 [DannHiroaki 公开镜像](https://huggingface.co/datasets/DannHiroaki/China-Building-Footprints-CMAB-Mirror/tree/main/shanghai) 的 `processed_shanghai_20201231_all`。加工包括坐标转换、局部平移、空间匹配、道路邻域裁剪、去重、用途归类、抽稀、外包矩形拟合，以及部分建筑高度替换。详见 [CREDITS.txt](CREDITS.txt)。
+
+## 接入与场景坐标
+
+所有公开 JSON 采用 UTF-8。经纬度顺序为经度、纬度，保留六位小数。距离、宽度、深度、高度与桩号的单位均为米。角度采用真东为零、从上往下看逆时针为正。桩号从项目南端起点累加，向北行驶时右侧偏移为正，左侧为负。北向与南向轨迹使用同一套地物。
+
+- [buildings.json](buildings.json) 共 9,106 条，按桩号递增。每条为 `[lon,lat,h,w,d,deg,type,footprint,source,name?]`。宽度 w 沿旋转后的局部 X，深度 d 沿局部 Y。宽、深和角度来自最小旋转外接矩形。天际线用地表起算的总高。类型可取 `res`、`office`、`retail`、`school`、`industrial`、`historic`、`public`、`hotel`。类型用于选材质，其中部分取自模型和土地用途推断。
+- 3,147 条记录附有简化轮廓。轮廓为 `[dxE,dyN,dxE,dyN,…]`，数值是相对于本建筑中心的真东、真北米偏移，已包含实际朝向，首尾点不重复。其余记录的轮廓为空，可用旋转矩形代替。Three.js 若取 X 向东、Z 向南，二维点可映射为 `x=dxE,z=-dyN`。矩形 Mesh 绕正 Y 的旋转角使用 `deg * Math.PI / 180`。
+- [building-index.json](building-index.json) 与建筑逐条对齐，格式为 `[station,offset,id]`。ID 中的 w、r、n 分别表示 OSM way、relation、node，cm 表示 CMAB 上海子集从 0 起算的记录行号。临近起终点的建筑按最近的端点桩号归类。
+- [landmarks.json](landmarks.json) 包含 73 个对象。字段为 `id,name,kind,lon,lat,h,w,d,deg,station,offset,heightSource,osm,buildingIndex`。47 条建筑可通过从 0 开始的 `buildingIndex` 直接找到对应普通建筑。地标采用独立造型时建议跳过该普通模型。其余 26 条索引为空，可独立叠加。局部的地标高度会覆盖通用建筑估算。
+- [terrain.json](terrain.json) 中 `water`、`parks`、`pitches`、`plazas` 分别是 73、143、41、2 个简单外环。每个外环为未重复首尾点的 `[[lon,lat],…]`，带大空洞的面已拆成多个面。江面在卢浦大桥附近扩到约 3.2 km 范围。渲染水体应覆盖公园底色。
+- `streets` 为 1,538 段地面道路，格式为 `[width,points,name,z,dir]`。短桥的 z 取估算值。`elevated` 为 126 段高架横向道路，格式为 `[width,points,name,layer,z,dir]`。`rail` 为 261 段地面和高架轨道，格式为 `[z,points,name]`。以上 points 均为经纬度点列，z 以地面为 0。线路分段以方便裁剪，地铁 1 号线约从 K20.60 出地面，K20.87 以后高架段轨顶按 9 m 展示。
+- `interchanges` 为 179 段次级连接线，格式为 `[width,points,name,layer,z,wayId,dir]`。已排除主线上直接汇入和驶出的 81 条匝道所用的原始 way。天目路转盘为 way 12107064，36 点闭合，三车道，OSM 层级 2，建议置于主线与北横通道下方。该附加层未按坡度连接路面，使用时应对相接的道路标高插值。OSM layer 只表示相对层位。
+
+## 楼高与坐标校验
+
+建筑 source 的首字母代表几何来源。O 为 OSM，计 4,529 条。C 为 CMAB，计 4,577 条。第二个字母表示楼高来源，地标对象中的 heightSource 单独采用下列字母。
+
+| 标识 | 楼高来源 | 普通建筑数 |
+| --- | --- | ---: |
+| H | OSM 已标注的 height 或有关构件的高度，双子山采用 ele | 48 |
+| A | 场馆、政府、设计与工程资料 | 7 |
+| L | 按 OSM 楼层数乘用途对应的单位层高 | 335 |
+| C | CMAB 模型预测，或从与 OSM 相交匹配的 CMAB 建筑取值 | 7,294 |
+| E | 依据用途、长宽和周边环境做的场景估高 | 1,422 |
+
+层高估算使用住宅 3.1 m、办公 3.95 m、酒店 3.5 m、学校与公共设施 3.8 m、工业和零售 4.2 m。若使用局部建筑构件，主楼和裙房可能占用同一地面。明天广场与前滩中心分别保留塔楼和裙房。部分分件或相邻建筑仍会相接，场景模型应避免重叠表面闪烁。
+
+1. 道路及 OSM 地物从 EPSG:4326 投影到 EPSG:32651，CMAB 上海分区从 EPSG:3857 转到同一系统。旋转角校正上海中心附近约 0.8° 的子午线收敛角，导出再转回 WGS84。没有叠加 GCJ-02 偏移。
+2. 在距道路 750 m 内筛选 6,136 个面积为 100–6,000 平方米的 OSM 建筑。按照邻近中心和面积、周长相近条件，在 25 m 内取得 3,340 对候选。按桩号每 1.5 km 分组计算偏移量中位数，沿道路线性插值，局部平移 CMAB。相同样本的中心间距中位数从 5.16 m 降到 3.48 m。此结果用于检查两套数据的相对对齐，不能作为实地测量精度。
+3. 对 167 个交并比超过 0.5、已有高度或层数参考的候选，CMAB 模型与参考高度的绝对差中位数约 10.6 m。参考高度达到 55 m 的 45 个样本中，模型普遍偏低。因此优先保留已知高度、构件和楼层数，其他地段仍会低估部分高层。数据集中 2020 年底的建筑与较新 OSM 数据同时存在，楼群可能发生变化。
+4. 已检查 9,106 条记录的坐标、排序和有效外环。建筑外接矩形至最近主线车行方向中心线、合成中线和匝道中心线的最小距离分别约为 9.67 m、16.55 m 和 3.96 m。道路加宽、拼接或桥面偏移后仍需在渲染时检查相交。
+
+## 世博与桥面视野
+
+黄浦江两岸与项目基准线相交于约 K8.957 与 K9.434。苏州河约 K15.341 至 K15.392，蕰藻浜约 K27.088 至 K27.174。下表使用道路切线与地物的水平连线计算，未判断前方建筑遮挡或实际能见度。适合调试取景、雾化距离和远景裁剪。
+
+| 桩号与方向 | 地标方位与平面距离 |
+| --- | --- |
+| K7.30 北行 | 双子山东峰左 31.7°、323 m。中华艺术宫左 0.7°、1,781 m。梅赛德斯-奔驰文化中心左 14.2°、2,037 m。 |
+| K7.80 北行 | 中华艺术宫右 9.5°、1,284 m。梅赛德斯-奔驰文化中心左 8.1°、1,567 m。 |
+| K9.185 北行 | 东方明珠右 36.7°、5,908 m。上海中心右 44.6°、5,461 m。 |
+| K9.185 南行 | 中华艺术宫左 49.2°、1,386 m。梅赛德斯-奔驰文化中心左 70.4°、1,164 m。双子山东峰右 19.9°、1,275 m。 |
+
+## 地标资料
+
+- [上海市人民政府介绍世博文化公园](https://www.shanghai.gov.cn/pdwl/20260615/8efd0f10459e4c58bb3e82eabe7647d1.html)。双子山 48 m、37 m，东、西峰方位分别由 OSM 12187755192、12187755193 确定。山体覆盖范围为造型估计。
+- [上海市土木工程学会的重大工程报告](https://www.cnssce.org/35/201105/1146.html)。国家馆高 69.90 m。原世博主题馆约 27.7 m，参见[宝钢工程应用资料](https://esales.baosteel.com/portal/download/manual/Architecture.pdf#page=24)。
+- [新华社介绍世博中心](https://news.sohu.com/20100222/n270344776.shtml)。建筑高约 40 m。[央广转载的新华社竣工报道](https://www.cnr.cn/sbpd/sbdt/201003/t20100331_506228873.html) 记载世博文化中心檐口 26.5 m，场景的最高点 35 m 为估算。
+- [华建集团介绍上海大歌剧院](https://m.thepaper.cn/newsDetail_forward_32353100)。建筑高 45 m，螺旋台阶顶部高 28 m。屋面自西北角起顺时针升高。
+- [上海国际马术中心结构工程](https://www.shanghai.gov.cn/nw4411/20240202/812582627a6f4fde8ee19f274e78439f.html)。竞赛场地 90 m × 60 m，场馆总高为估算。
+- [结构设计方 sbp 介绍东方体育中心](https://www.sbp.de/zh-hans/project/%E4%B8%8A%E6%B5%B7%E4%B8%9C%E6%96%B9%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83/)。室内体育馆玻璃幕墙高 35 m，整体屋顶高按 44 m 估算。游泳馆高 22 m，室外跳水池环形结构外径约 130 m、内径约 90 m。
+- [上海当代艺术博物馆](https://www.powerstationofart.com/about-psa) 与 [上海市文化和旅游局](https://whlyj.sh.gov.cn/zsdw/20151004/0022-30544.html) 均给出烟囱高 165 m，覆盖 OSM 旧高度标签。
+- [上海大剧院工程资料](https://www.cnssce.org/50/201308/1229.html)、[上海博物馆馆舍介绍](https://museum.njucm.edu.cn/2023/1206/c6300a119265/page.htm)、[上海自然博物馆工程介绍](https://www.ccement.com/news/content/7454272620405.html)、[上海马戏城设计资料](https://www.shanghaimaxicheng.com/news-view-5170.html) 分别给出 40 m、29.5 m、18 m、32 m。
+- 东方明珠细部沿用 OSM 塔芯及球体构件。塔顶 468 m，主要球体中心标高约 96.4 m、275 m 和 347.7 m。上海中心、环球金融中心、金茂大厦取自对应 OSM 轮廓及高度 632 m、492 m 和 420.5 m。建筑材质、窗格、灯光、局部外形与其他估高均供游戏渲染参考。
+
+## 适用范围
+
+地物经过筛选和概化，少数空间间隙、旁支道路、商铺与临时设施会缺失。普通建筑中已剔除地下设施和大部分雨棚。立交桥的实际桥底净空与纵坡无法从 OSM 层级直接获取。游戏场景不能用作道路导航、交通管理或建筑测绘。
+
+## 游戏发布数据
+
+附加空间数据沿用同一套 OSM 来源及 ODbL 1.0 授权。补充建筑另见 CREDITS.txt。以下设计、道路标注与推断只用于游戏美术及交通模拟。
+
+* 游戏采用 x 东向、z 南向、y 垂直向上的米制坐标。地理投影为 x = (lon − 121.47641419) × 95311 和 z = (31.19112552 − lat) × 110875。
+* road.json 的 line 按 [20x,20z,20gap] 重复排列，共 5813 个均匀里程采样点，gap 为双向原始车行线之间的间距。lanes 记录两向车道数的变化。junctions 每项为 [dir,entry,s,name,lanes,coords,road,id]，dir 北行 1、南行 -1，entry 入口 1、出口 -1，s 为从南端起算的里程。coords 为沿真实行车方向排列的 20 倍平面坐标对。游戏会对匝道衔接及高程做平滑处理。
+* milestones.json、spans.json 及 meta.json 记录里程核对数据、原主路分段属性及道路节点索引。主线车道数标注在本次 OSM 快照中覆盖北向约 86%、南向约 76% 的路线长度。其余参照工程资料和相邻路段估计。
+* terrain.json 的附加 dir 字段表示地面及侧向道路单行方向。0 为双向，1 表示顺点列，−1 为逆向。quays 的 [major,points] 描述 45 段岸线，docks 的 [loop,points] 描述 31 组码头或栈桥，均为米制平面坐标。
+* horizon.json 增补 23580 个中远景建筑体，格式为 [x,z,w,d,h,deg,office,station]。外墙、门窗、设备及灯光按建筑类型布置。
+* blockmap.json 收录街巷、步道和地块外环，采用米制平面坐标。lines 为 [道路类别,宽度,折线]。类别 0 到 4 分别代表步道、服务道路、居住区或次级道路、干道及立交。blocks 为 [地块类型,外环]。districts/ 和 mobile/districts/ 是根据此数据渲染的街区表面图。
+* groves.bin 每条 5 字节，小端无符号整数，前两项为 16 位的 2x+24000 与 2z+44500，最后一项为 8 位的 4h+64种类序号。坐标为植被布置结果，不是逐株测量。
+* parking.bin 每条 6 字节，三项 16 位小端无符号整数，依次为 6x+34200、2z+43000、车头方向角占整周比例乘 65535。以建筑退界生成停车点，剔除水域、路面和树木等干涉。停车位置、路灯、支路铺装、路口标线均系模拟。
+

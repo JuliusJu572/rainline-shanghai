@@ -1,0 +1,41 @@
+车辆模型与授权
+
+以下模型使用知识共享署名 4.0 国际许可协议（CC BY 4.0）。
+https://creativecommons.org/licenses/by/4.0/
+
+本作调整了模型的朝向、比例、材质和轮轴位置，并为不同显示距离制作了精简版本。
+远处车流采用静态车轮、顶点颜色及车漆和灯光分区。车型名称用于识别外形，游戏中的性能和操控均为模拟设定。
+
+Tesla Model 3
+作者 David_Holiday
+原作 https://sketchfab.com/3d-models/tesla-model-3-123c10f376ec4f18b93c73afc382808b
+模型来源 https://github.com/wass08/r3f-3d-slideshow/blob/main/public/models/model3_scene.glb
+从场景中提取车辆并校正了前轮转向。
+
+BMW X5 2018（G05）
+来源 BMW Car IT（bmwcarit）开放的 Digital 3D assets of BMW vehicles
+原作 https://github.com/bmwcarit/digital-car-3d/tree/master/G05
+许可 https://github.com/bmwcarit/digital-car-3d/blob/master/LICENSE.txt
+根据原项目的车辆布局重新组装车门、车轮、仪表台与其他组件。
+
+Ferrari 458 Italia
+作者 vicent091036
+原作 https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+模型来源 https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb
+作者署名 https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_car.html
+许可记录 https://github.com/mrdoob/three.js/issues/23089
+保留了 Three.js 版本的敞篷外观，重新设置了转向与灯光部件。
+
+Mini Cooper S
+作者 cenobyte
+原作 https://sketchfab.com/3d-models/mini-cooper-s-b262744901a04cda823f17289d1a4847
+模型来源 https://sceneview.dev/models/platforms/mini_cooper_s.glb
+改编记录 https://sceneview.dev/credits.html
+SceneView 修正了车身透明度。本作区分了车漆与饰件，替换了原有贴图并校正前轮转向。
+
+2020 Peugeot 2008
+作者 David_Holiday
+原作 https://sketchfab.com/3d-models/2020-peugeot-2008-93efd164d3374295a8ac04c36e329429
+模型来源 https://sceneview.dev/models/platforms/peugeot_2008.glb
+改编记录 https://sceneview.dev/credits.html
+SceneView 将车身和车顶改为纯色。本作沿用这一版本的几何模型，替换了贴图并拆分车轮与灯组。

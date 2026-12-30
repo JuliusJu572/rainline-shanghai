@@ -1,0 +1,43 @@
+雨线 RAINLINE
+上海南北高架浏览器驾驶游戏
+
+地图和建成环境
+© OpenStreetMap contributors，地理数据库以 ODbL 1.0 公开。
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+部分建筑数据采用 Zhang, Yecheng / Zhao, Huimin / Long, Ying (2025), CMAB, Mendeley Data, V5, CC BY 4.0。
+https://doi.org/10.17632/b4t2wxhn2y.5
+地图和建筑处理方法见 data/CITY.txt、data/CREDITS.txt 和 data/LICENSE-map.txt。
+
+车辆
+见 models/CREDITS.txt，包含每个车型的原作、作者、许可和改编说明。车型及品牌用于标示游戏车辆的外形参考。性能和驾驶舱均有艺术加工。项目未隶属于或获得汽车品牌的赞助。
+
+表面材质与环境光
+Poly Haven，CC0。原始素材经选区、缩放、色调映射、通道重组或 WebP 转换后使用。
+https://polyhaven.com/license
+https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/asphalt_pit_lane
+https://polyhaven.com/a/aerial_asphalt_01
+https://polyhaven.com/a/concrete_wall_009
+https://polyhaven.com/a/concrete_wall_007
+https://polyhaven.com/a/concrete_floor_01
+https://polyhaven.com/a/brick_pavement_03
+https://polyhaven.com/a/clay_roof_tiles
+https://polyhaven.com/a/grass_ground
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/chinese_hackberry_bark
+https://polyhaven.com/a/fabric_leather_02
+https://polyhaven.com/a/shanghai_riverside
+https://polyhaven.com/a/shanghai_bund
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/industrial_sunset_02_puresky
+https://polyhaven.com/a/kloppenheim_07_puresky
+
+建筑立面、商铺和树冠等包含生成式图像素材。沿线航拍作为人工建模参照，未将视频或站点界面打包到游戏。
+车身撞击、电机声包含为本项目生成并经剪辑的音效，另有浏览器合成声。驾驶员使用虚构合成音色，口音为近似表达，含可关闭的粗口。没有背景音乐。
+
+字体与软件
+Barlow Condensed，Jeremy Tribby 及 Barlow 项目贡献者。SIL Open Font License 1.1 见 fonts/OFL.txt。
+Three.js r180 与 Meshoptimizer 0.22 的 MIT 许可见 licenses.txt。
+

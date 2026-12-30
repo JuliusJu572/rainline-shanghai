@@ -1,0 +1,13 @@
+上海南北高架路几何、道路属性、匝道及沿线路标数据
+Map data © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+经 Geofabrik 上海市提取包处理
+https://download.geofabrik.de/asia/china/shanghai/
+Open Database License 1.0 (ODbL)
+https://opendatacommons.org/licenses/odbl/1-0/
+
+This Shanghai road database contains information from OpenStreetMap,
+which is made available under the Open Database License (ODbL).
+The derived geographic data in this package is likewise made available
+under the ODbL 1.0. The files are for simulation, with inferred road labels,
+smoothed alignments, and incomplete tags. They are unsuitable for navigation.

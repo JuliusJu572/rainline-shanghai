@@ -1,0 +1,541 @@
+{
+  "tesla3": {
+    "name": "Tesla Model 3",
+    "eye": [
+      -0.368,
+      1.137,
+      -0.006
+    ],
+    "hood": [
+      0,
+      1.1,
+      -0.88
+    ],
+    "head": [
+      0.692,
+      0.739,
+      -2.19
+    ],
+    "tail": [
+      0.617,
+      0.909,
+      2.246
+    ],
+    "plate": [
+      0,
+      0.711,
+      2.307
+    ],
+    "plateRX": -0.18,
+    "interior": "basic",
+    "hubs": {
+      "wheel_fl": [
+        -0.8012,
+        0.3643,
+        -1.5585
+      ],
+      "wheel_fr": [
+        0.7937,
+        0.3643,
+        -1.548
+      ],
+      "wheel_rl": [
+        -0.8048,
+        0.3643,
+        1.3905
+      ],
+      "wheel_rr": [
+        0.7982,
+        0.3643,
+        1.4064
+      ]
+    },
+    "near": {
+      "filename": "tesla3.glb",
+      "triangles": 26942,
+      "drawCalls": 13,
+      "bytes": 181864,
+      "size": [
+        2.109,
+        1.4639,
+        4.694
+      ],
+      "materials": [
+        "darks",
+        "tail",
+        "paint",
+        "metals",
+        "lens",
+        "head",
+        "red",
+        "glass",
+        "cabin",
+        "wheeltrim"
+      ]
+    },
+    "far": {
+      "filename": "tesla3-lod.glb",
+      "triangles": 8707,
+      "drawCalls": 9,
+      "bytes": 85160,
+      "size": [
+        2.1088,
+        1.4639,
+        4.694
+      ],
+      "materials": [
+        "tail",
+        "paint",
+        "details",
+        "head",
+        "glass",
+        "wheeltrim"
+      ]
+    },
+    "credit": {
+      "title": "Tesla Model 3",
+      "author": "David_Holiday",
+      "creator": "https://sketchfab.com/David_Holiday",
+      "source": "https://sketchfab.com/3d-models/tesla-model-3-123c10f376ec4f18b93c73afc382808b",
+      "via": "https://github.com/wass08/r3f-3d-slideshow/blob/main/public/models/model3_scene.glb",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Tesla mesh extracted from the scene. Wheels straightened. New PBR materials, metre scaling, pivot adjustments, simplification and compression."
+    }
+  },
+  "ferrari458": {
+    "name": "Ferrari 458 Spider",
+    "eye": [
+      -0.346,
+      1.025,
+      0.112
+    ],
+    "hood": [
+      0,
+      0.987,
+      -1.08
+    ],
+    "head": [
+      0.681,
+      0.627,
+      -1.967
+    ],
+    "tail": [
+      0.717,
+      0.843,
+      2.136
+    ],
+    "plate": [
+      0,
+      0.593,
+      2.233
+    ],
+    "plateRX": -0.28,
+    "interior": "full",
+    "steeringAxis": [
+      0,
+      0.342,
+      0.94
+    ],
+    "hubs": {
+      "wheel_fl": [
+        -0.8363,
+        0.3575,
+        -1.1536
+      ],
+      "wheel_fr": [
+        0.8225,
+        0.3575,
+        -1.1528
+      ],
+      "wheel_rl": [
+        -0.8146,
+        0.3575,
+        1.4928
+      ],
+      "wheel_rr": [
+        0.8178,
+        0.3575,
+        1.4941
+      ],
+      "steering_wheel": [
+        -0.346,
+        0.799,
+        -0.346
+      ]
+    },
+    "near": {
+      "filename": "ferrari458.glb",
+      "triangles": 85781,
+      "drawCalls": 12,
+      "bytes": 643148,
+      "size": [
+        2.2518,
+        1.2341,
+        4.5267
+      ],
+      "materials": [
+        "cabin",
+        "tail",
+        "darks",
+        "metals",
+        "head",
+        "glass",
+        "paint",
+        "wheeltrim"
+      ]
+    },
+    "far": {
+      "filename": "ferrari458-lod.glb",
+      "triangles": 10666,
+      "drawCalls": 9,
+      "bytes": 116180,
+      "size": [
+        2.243,
+        1.2325,
+        4.5242
+      ],
+      "materials": [
+        "details",
+        "tail",
+        "head",
+        "glass",
+        "paint",
+        "wheeltrim"
+      ]
+    },
+    "credit": {
+      "title": "Ferrari 458 Spider",
+      "author": "vicent091036",
+      "source": "https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
+      "via": "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb",
+      "evidence": "https://github.com/mrdoob/three.js/issues/23089",
+      "creatorCredit": "https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_car.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Based on the Three.js glTF conversion. Replaced materials, adjusted pivots, simplified and compressed."
+    }
+  },
+  "x5": {
+    "name": "BMW X5 2018 (G05)",
+    "eye": [
+      -0.397,
+      1.397,
+      -0.016
+    ],
+    "hood": [
+      0,
+      1.33,
+      -0.969
+    ],
+    "head": [
+      0.647,
+      0.831,
+      -2.332
+    ],
+    "tail": [
+      0.611,
+      1.088,
+      2.35
+    ],
+    "plate": [
+      0,
+      0.95,
+      2.356
+    ],
+    "plateRX": -0.272,
+    "interior": "full",
+    "steeringAxis": [
+      0,
+      0.4167,
+      0.909
+    ],
+    "hubs": {
+      "wheel_fl": [
+        -0.811,
+        0.3748,
+        -1.579
+      ],
+      "wheel_fr": [
+        0.811,
+        0.3748,
+        -1.579
+      ],
+      "wheel_rl": [
+        -0.8117,
+        0.3748,
+        1.417
+      ],
+      "wheel_rr": [
+        0.8117,
+        0.3748,
+        1.417
+      ],
+      "steering_wheel": [
+        -0.398,
+        1.093,
+        -0.394
+      ]
+    },
+    "near": {
+      "filename": "x5.glb",
+      "triangles": 123247,
+      "drawCalls": 15,
+      "bytes": 1654304,
+      "size": [
+        2.242,
+        1.7356,
+        4.937
+      ],
+      "materials": [
+        "cabin",
+        "paint",
+        "metals",
+        "darks",
+        "glass",
+        "head",
+        "lens",
+        "plate",
+        "tail",
+        "red",
+        "wheeltrim"
+      ]
+    },
+    "far": {
+      "filename": "x5-lod.glb",
+      "triangles": 11178,
+      "drawCalls": 10,
+      "bytes": 165284,
+      "size": [
+        2.2408,
+        1.7324,
+        4.9355
+      ],
+      "materials": [
+        "paint",
+        "details",
+        "glass",
+        "head",
+        "plate",
+        "tail",
+        "wheeltrim"
+      ]
+    },
+    "credit": {
+      "title": "BMW X5 2018 (G05)",
+      "author": "BMW Car IT / bmwcarit",
+      "source": "https://github.com/bmwcarit/digital-car-3d/tree/master/G05",
+      "via": "https://github.com/bmwcarit/digital-car-3d/tree/master/G05/meshes",
+      "evidence": "https://github.com/bmwcarit/digital-car-3d/blob/master/LICENSE.txt",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Reassembled the component meshes. Replaced materials, adjusted pivots and metre scale, simplified and compressed."
+    }
+  },
+  "mini": {
+    "name": "Mini Cooper S",
+    "eye": [
+      -0.34,
+      1.089,
+      0.016
+    ],
+    "hood": [
+      0,
+      1.032,
+      -0.7
+    ],
+    "head": [
+      0.606,
+      0.713,
+      -1.683
+    ],
+    "tail": [
+      0.658,
+      0.772,
+      1.666
+    ],
+    "plate": [
+      0,
+      0.748,
+      1.712
+    ],
+    "plateRX": -0.312,
+    "interior": "basic",
+    "hubs": {
+      "wheel_fl": [
+        -0.7178,
+        0.3067,
+        -1.166
+      ],
+      "wheel_fr": [
+        0.7178,
+        0.3067,
+        -1.166
+      ],
+      "wheel_rl": [
+        -0.7217,
+        0.3067,
+        1.2714
+      ],
+      "wheel_rr": [
+        0.7217,
+        0.3067,
+        1.2714
+      ]
+    },
+    "near": {
+      "filename": "mini.glb",
+      "triangles": 35119,
+      "drawCalls": 13,
+      "bytes": 260564,
+      "size": [
+        1.8529,
+        1.828,
+        3.655
+      ],
+      "materials": [
+        "darks",
+        "metals",
+        "paint",
+        "glass",
+        "cabin",
+        "head",
+        "red",
+        "lens",
+        "tail",
+        "wheeltrim"
+      ]
+    },
+    "far": {
+      "filename": "mini-lod.glb",
+      "triangles": 8643,
+      "drawCalls": 9,
+      "bytes": 90772,
+      "size": [
+        1.8528,
+        1.5757,
+        3.655
+      ],
+      "materials": [
+        "details",
+        "paint",
+        "glass",
+        "head",
+        "tail",
+        "wheeltrim"
+      ]
+    },
+    "credit": {
+      "title": "Mini Cooper S",
+      "author": "cenobyte",
+      "creator": "https://sketchfab.com/cenobyte",
+      "source": "https://sketchfab.com/3d-models/mini-cooper-s-b262744901a04cda823f17289d1a4847",
+      "via": "https://sceneview.dev/models/platforms/mini_cooper_s.glb",
+      "evidence": "https://sceneview.dev/credits.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Based on SceneView’s version with body opacity corrected. Separated paint and trim, replaced materials and textures, straightened wheels, adjusted scale and pivots, simplified and compressed."
+    }
+  },
+  "peugeot2008": {
+    "name": "2020 Peugeot 2008",
+    "eye": [
+      -0.37,
+      1.209,
+      0.016
+    ],
+    "hood": [
+      0,
+      1.167,
+      -0.735
+    ],
+    "head": [
+      0.631,
+      0.87,
+      -1.948
+    ],
+    "tail": [
+      0.611,
+      0.981,
+      1.925
+    ],
+    "plate": [
+      0,
+      0.821,
+      2.036
+    ],
+    "plateRX": -0.231,
+    "interior": "basic",
+    "hubs": {
+      "wheel_fl": [
+        -0.7527,
+        0.3401,
+        -1.2987
+      ],
+      "wheel_fr": [
+        0.7527,
+        0.3401,
+        -1.2987
+      ],
+      "wheel_rl": [
+        -0.7527,
+        0.3401,
+        1.2902
+      ],
+      "wheel_rr": [
+        0.7527,
+        0.3401,
+        1.2902
+      ]
+    },
+    "near": {
+      "filename": "peugeot2008.glb",
+      "triangles": 70960,
+      "drawCalls": 13,
+      "bytes": 620272,
+      "size": [
+        1.9441,
+        1.5119,
+        4.299
+      ],
+      "materials": [
+        "metals",
+        "cabin",
+        "darks",
+        "head",
+        "tail",
+        "paint",
+        "lens",
+        "glass",
+        "plate",
+        "wheeltrim"
+      ]
+    },
+    "far": {
+      "filename": "peugeot2008-lod.glb",
+      "triangles": 10799,
+      "drawCalls": 10,
+      "bytes": 119784,
+      "size": [
+        1.9422,
+        1.5104,
+        4.2916
+      ],
+      "materials": [
+        "details",
+        "head",
+        "tail",
+        "paint",
+        "glass",
+        "plate",
+        "wheeltrim"
+      ]
+    },
+    "credit": {
+      "title": "2020 Peugeot 2008",
+      "author": "David_Holiday",
+      "creator": "https://sketchfab.com/David_Holiday",
+      "source": "https://sketchfab.com/3d-models/2020-peugeot-2008-93efd164d3374295a8ac04c36e329429",
+      "via": "https://sceneview.dev/models/platforms/peugeot_2008.glb",
+      "evidence": "https://sceneview.dev/credits.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Based on SceneView’s version with plain paint and roof. Replaced textures and materials, separated lamps and wheel groups, adjusted pivots, simplified and compressed."
+    }
+  }
+}

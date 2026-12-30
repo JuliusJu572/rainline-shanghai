@@ -1,0 +1,35 @@
+const paths={
+ link:'M10 14L14 10M8.8 9.1L12 6a5 5 0 0 1 7.1 7.1l-3.05 3.1M15.2 14.9L12 18a5 5 0 0 1-7.1-7.1L8 7.8',
+ garage:'M3 11l2-5c.35-1 1-1.5 2-1.5h10c1 0 1.7.5 2 1.5l2 5m-18 0h18a1 1 0 0 1 1 1v6h-1v1.5h-3.5V18h-11v1.5H3V18H2v-6a1 1 0 0 1 1-1zM5 14.5l3 .5m11-.5l-3 .5M2 9.5h2m18 0h-2',
+ road:'M7 3L2 21M17 3l5 18M12 3v2m0 4v4m0 4v4',
+ route:'M6 8.5a3 3 0 1 0 0-6 3 3 0 1 0 0 6zM18 21.5a3 3 0 1 0 0-6 3 3 0 1 0 0 6zM9 5.5h8a3.25 3.25 0 0 1 0 6.5H7a3.25 3.25 0 1 0 0 6.5h8',
+ settings:'M3 6h3m4 0h11M3 12h11m4 0h3M3 18h6m4 0h8M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-5 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ sound:'M11 4L6 8H2v8h4l5 4V4zM15 8q4 4 0 8M18 4.5q7.5 7.5 0 15',
+ mute:'M11 4L6 8H2v8h4l5 4V4zM16 9l6 6m0-6l-6 6',
+ full:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',
+ help:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0zM9 9c0-4.5 7-4.1 6 .4-.46 1.95-3 1.55-3 4.35M12 17.4v.05',
+ camera:'M2 8c0-1 .8-1.7 1.7-1.7H7l1.5-2.5h7L17 6.3h3.3c.9 0 1.7.7 1.7 1.7v10.3c0 .9-.8 1.7-1.7 1.7H3.7A1.7 1.7 0 0 1 2 18.3zM16.5 13a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0z',
+ pause:'M8.3 5v14M15.7 5v14',
+ cross:'M5.5 5.5l13 13m0-13l-13 13',
+ flag:'M5 21V3m0 1q3-2 8 0t8 0v10q-3 2-8 0t-8 0',
+ sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0zM12 1V3m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ wet:'M5 16a4 4 0 0 1-.1-8 6 6 0 0 1 11.6 1 3.6 3.6 0 1 1 1 7zM3 20h8m2 0h6',
+ rain:'M5 15a4 4 0 0 1-.1-8 6 6 0 0 1 11.6 1 3.6 3.6 0 1 1 1 7zM7 18l-1 3m6-3l-1 3m6-3l-1 3',
+ mist:'M3 8h14m2 0h2M5 12h14M3 16h4m3 0h11M12 2v2',
+ pin:'M19 10c0 5.5-7 12-7 12S5 15.5 5 10a7 7 0 1 1 14 0zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z',
+ wheel:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0zM3 10q9-3 18 0M3 13q8 0 7 8m11-8q-8 0-7 8M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0z',
+ tilt:'M6 3h12v18H6zM10 17.5h4M2.5 9v6m19-6v6',
+ focus:'M4 12h4m12 0h-4M12 4v4m0 12v-4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0z',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM12 6v6l4 2',
+ pursuit:'M3 19h18v2H3zM5 19l1-8c.7-6 11.3-6 12 0l1 8M3 5l2 2m14 0 2-2m-9-3v2',
+ edit:'M15 5l4 4m-1-6l3 3L8 19l-5 2 1.4-5z',
+ eye:'M2 12q10-14 20 0-10 14-20 0zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z',
+ timer:'M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0zM12 5V2M9 2h6m3 5 2-2m-8 8 3-3',
+ tach:'M4 18a10 10 0 1 1 16 0zM12 14l5-7M6 12h1m5-6v1m6 5h-1',
+ check:'M4 12l5 5L20 6',
+ mirror:'M2 8c1-2 19-2 20 0l-1 8H3zM12 6V3',
+ phone:'M10 2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 18h4'
+}
+export const icon=(k,sz=22)=>`<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==='pause'?3.6:1.82}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]||paths.wheel}"/></svg>`
+export const logo=`<svg width="53" height="33" viewBox="0 0 58 36" fill="currentColor" aria-hidden="true"><path d="M16.8 1H53q5 0 2 6l-5 9q-1 2-5 2H34l9.3 17H30.7L20 14.5l2.1-4h19l1.1-2H13z"/><path d="M11.5 11h8L7.5 35h-8zm9.4 8.5 4.3 8.2L21.5 35H13z"/></svg>`
+export const checker=`<svg class="ic" width="26" height="24" viewBox="0 0 26 24" aria-hidden="true" fill="currentColor"><g transform="skewX(-16)"><path d="M6 2h5v5H6zm10 0h5v5h-5zM11 7h5v5h-5zm10 0h5v5h-5zM6 12h5v5H6zm10 0h5v5h-5zm-5 5h5v5h-5zm10 0h5v5h-5z"/></g></svg>`

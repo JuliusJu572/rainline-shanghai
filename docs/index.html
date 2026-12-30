@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#10161a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="雨线，一款以上海南北高架为赛道的 3D 驾驶游戏。在浦星公路与蕰川公路之间穿行。">
+<title>雨线 RAINLINE · 上海南北高架</title>
+<link rel="icon" href="./mark.svg">
+<link rel="preload" as="font" href="./fonts/BarlowCondensed-ExtraBoldItalic.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./drive.js"></script>
+</head>
+<body>
+<main id="game">
+ <canvas id="view" aria-label="上海南北高架 3D 驾驶画面"></canvas>
+ <canvas id="weather" aria-hidden="true"></canvas>
+ <div id="vignette"></div>
+ <div id="home" hidden>
+  <header>
+   <button class="identity" data-act="home" aria-label="雨线 主页"><span id="mark"></span><strong>雨线</strong><i>RAINLINE</i></button>
+   <nav aria-label="主菜单">
+    <button data-act="home" data-tab="home" class="selected">出发</button>
+    <button data-act="garage" data-tab="garage">车库</button>
+    <button data-act="route" data-tab="route">路线</button>
+    <button data-act="sights">地标</button>
+    <button data-act="settings" data-tab="settings">设置</button>
+   </nav>
+   <div class="utilities">
+    <button class="circle" data-act="audio" id="speaker" title="声音" aria-label="声音"></button>
+    <button class="circle" data-act="full" title="全屏" aria-label="全屏" data-icon="full"></button>
+    <button class="circle" data-act="help" title="玩法与资料" aria-label="玩法与资料" data-icon="help"></button>
+   </div>
+  </header>
+  <div id="orbit" aria-label="拖动查看车辆"></div>
+  <section class="launch" id="launch">
+   <button data-act="route" id="routeHead"></button>
+   <div class="choices">
+    <button data-act="mode" class="choice" id="selectMode"></button>
+    <button data-act="world" class="choice" id="selectWorld"></button>
+   </div>
+   <div class="launchActions">
+    <button id="go" class="primary" data-act="go"></button>
+    <button id="tiltHome" data-act="tilt" class="secondary mobile"></button>
+   </div>
+  </section>
+  <button id="modelLabel" data-act="garage"></button>
+  <footer>
+    <div id="helpLine"></div>
+    <button class="credit" data-act="credits">资料与署名</button>
+  </footer>
+ </div>
+ <div id="hud" hidden>
+  <div id="mapBar"><canvas width="340" height="270" id="map"></canvas>
+   <div id="direction"><b id="current"></b><span id="nextJunction"></span></div>
+  </div>
+  <div id="roadProgress"><div id="progressLine"><i></i></div>
+   <div class="tabDigits"><span id="runDistance"></span><span id="runTime"></span></div>
+   <div id="bestDiff"></div>
+  </div>
+  <div id="mirror" hidden></div>
+  <div id="hudActions" class="utilities">
+   <button class="circle mobile" data-act="tilt" aria-label="切换体感" id="tiltHUD" data-icon="tilt"></button>
+   <button class="circle" data-act="camera" title="切换镜头 C" aria-label="切换镜头" data-icon="camera"></button>
+   <button class="circle" data-act="pause" aria-label="暂停" data-icon="pause"></button>
+  </div>
+  <div id="pursuit" hidden><div id="pursuitLabel"></div><div class="track"><i></i></div></div>
+  <div id="speedo">
+   <div id="gear"></div><div id="speed"><b>0</b><span>km/h</span></div>
+   <div id="limit">60</div><div class="rev"><i></i></div>
+   <div class="alarms"><span id="tc">TCS</span><span id="abs">ABS</span><span id="esc">ESP</span><span id="seam">接缝</span></div>
+  </div>
+  <div id="rank" hidden></div>
+  <div id="keysHint"></div>
+  <div class="mobile" id="pedals">
+   <div class="pad" id="pad">
+    <button class="control" data-hold="left" aria-label="左转"><span class="steerMark"></span></button>
+    <button class="control" data-hold="right" aria-label="右转"><span class="steerMark"></span></button>
+   </div>
+   <div id="balance" hidden><button data-act="calibrate" id="calibrate"></button><div id="bank"><i></i></div></div>
+   <div class="pad throttle">
+    <button class="control brake" data-hold="brake">刹车</button>
+    <button class="control gas" data-hold="gas">油门</button>
+   </div>
+  </div>
+  <div id="count" hidden></div>
+  <div id="line" hidden></div>
+  <div id="impact"></div>
+ </div>
+ <section id="sights" aria-label="沿途取景" hidden></section>
+ <div id="review" hidden></div>
+ <div id="photoTools" hidden><button class="secondary" data-act="photoExit">退出观景</button><span>拖动环绕 · 滚轮或双指缩放</span><button class="secondary" data-act="snapshot">保存照片</button></div>
+ <div id="veil" hidden></div>
+ <section id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="cap"><h2 id="drawerTitle"></h2><button class="circle" id="close" data-act="back" data-icon="cross" aria-label="关闭"></button></div>
+  <div class="scroll" id="drawerBody"></div>
+  <div id="drawerFoot"></div>
+ </section>
+ <div id="toast" role="status" hidden></div>
+ <div id="boot">
+  <div class="loader"><div class="loadLogo"><img src="./mark.svg" width="52" height="52" alt=""><b>雨线</b><i>RAINLINE</i></div>
+   <div class="loadTrack"><i></i></div><div class="loadStatus"><span id="bootMsg">正在载入上海南北高架</span><span id="percent">0%</span></div></div>
+ </div>
+ <noscript>请开启浏览器的 JavaScript 后运行《雨线》。</noscript>
+</main>
+</body>
+</html>
